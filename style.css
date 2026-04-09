@@ -1,0 +1,112 @@
+:root {
+    --primary-pink: #ff85a2;
+    --dark-pink: #f06292;
+    --bg-color: #fff5f7;
+    --text-dark: #444;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 20px;
+}
+
+/* الجانب الأيمن */
+.sidebar {
+    flex: 1;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border-top: 8px solid var(--primary-pink);
+    height: fit-content;
+}
+
+/* الأيقونة المخصصة مع ربطة الشعر */
+.avatar-container {
+    width: 100px;
+    height: 100px;
+    background: #eee;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    color: var(--dark-pink);
+    position: relative;
+    border: 3px solid var(--primary-pink);
+}
+
+.headband {
+    position: absolute;
+    top: 5px;
+    width: 60px;
+    height: 15px;
+    background: var(--primary-pink);
+    border-radius: 20px;
+    z-index: 2;
+}
+
+.headband::after { /* عقدة الربطة */
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 20px;
+    width: 15px;
+    height: 15px;
+    background: var(--dark-pink);
+    transform: rotate(45deg);
+}
+
+.sidebar h1 { font-size: 22px; color: var(--dark-pink); text-align: center; }
+.tagline { text-align: center; color: #888; margin-bottom: 25px; }
+
+.contact-info ul { list-style: none; padding: 0; }
+.contact-info li { margin-bottom: 12px; font-size: 14px; }
+.contact-info i { color: var(--primary-pink); margin-left: 10px; }
+
+.skill-badge {
+    background: var(--bg-color);
+    color: var(--dark-pink);
+    padding: 5px 12px;
+    border-radius: 15px;
+    display: inline-block;
+    margin: 4px;
+    font-size: 13px;
+    border: 1px solid var(--primary-pink);
+}
+
+/* الجانب الأيسر */
+.main-content { flex: 2; }
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    transition: transform 0.3s ease;
+}
+
+.card:hover { transform: translateY(-5px); }
+
+h2 { color: var(--dark-pink); border-bottom: 2px solid var(--bg-color); padding-bottom: 10px; }
+
+.item { margin-bottom: 15px; }
+.item h4 { margin: 0; color: #333; }
+.item p { margin: 5px 0; color: #666; font-size: 14px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container { flex-direction: column; }
+}
